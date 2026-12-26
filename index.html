@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mufiz Page — Portfolio</title>
-<meta name="description" content="Mufiz Page, retail and F&amp;B architect in Bengaluru. Design for stores, restaurants and homes.">
+<meta name="description" content="Mufiz Page designs retail, F&amp;B and residential spaces in Bengaluru: stores, restaurants, flats, villas, houses and penthouses.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,13 @@
   .lot--0{--w:1.6; --h:.68;}
   .lot--1{--w:1.5; --h:1; --pos:58% 50%;}
   .lot--2{--w:1.9; --h:.82; --pos:50% 60%;}
-  .lot--3{--w:.85; --h:.92; --pos:45% 50%;}
+  .lot--3{--w:1.25; --h:.88; --pos:45% 50%;}
+
+  /* what I design */
+  .scope{padding-top:var(--gap); display:grid; grid-template-columns:1fr 1fr; gap:56px 64px;}
+  .scope h2{font-size:16px; font-weight:500; letter-spacing:0; line-height:1.5; margin-bottom:16px;}
+  .scope li{font-size:clamp(28px,3.5vw,52px); letter-spacing:-.03em; line-height:1.2; padding:.2em 0; border-top:1px solid var(--line);}
+  .scope li:last-child{border-bottom:1px solid var(--line);}
 
   /* about */
   .about{padding-top:var(--gap);}
@@ -88,7 +94,7 @@
   /* drawings */
   .drawings{padding-top:var(--gap);}
   .drawings > p{margin:18px 0 48px; max-width:46ch; color:var(--soft);}
-  .process__figure{display:grid; grid-template-columns:1fr 1fr; gap:32px 64px; align-items:end;}
+  .process__figure{display:grid; grid-template-columns:1fr 1fr .72fr; gap:40px 48px; align-items:end;}
   .process__figure img{width:100%; cursor:zoom-in;}
   figcaption{font:400 12px/1.5 var(--mono); color:var(--soft); padding-top:12px;}
 
@@ -158,7 +164,8 @@
     .street::after{display:none;}
     .lot{flex:none; width:calc(var(--w) * 46vw); scroll-snap-align:start;}
     .lot__img{height:calc(var(--h) * 300px);}
-    .lot--3{--w:1.15;}
+    .lot--3{--w:1.3;}
+    .scope{grid-template-columns:1fr;}
     .lists{grid-template-columns:1fr 1fr;}
     .process__figure{grid-template-columns:1fr;}
     .project{gap:22px;}
@@ -187,12 +194,16 @@
   <section class="hero pad">
     <div class="hero__top">
       <h1>I design places<br>to eat, shop and live.</h1>
-      <p class="hero__intro">I'm Mufiz Page, a retail &amp; F&amp;B architect in Bengaluru who also designs homes. I turn a brand's identity, or a family's way of living, into a space that works, from the facade to the full interior.</p>
+      <p class="hero__intro">I'm Mufiz Page. I design retail, F&amp;B and residential spaces from Bengaluru: stores and restaurants, flats, villas, houses and penthouses.</p>
     </div>
     <ul class="street" aria-label="Projects">
         <li class="lot lot--0"><button type="button" data-pdetail-open="0" aria-label="Open California Burrito">
           <span class="lot__img"><img src="assets/cb-storefront.jpg" alt=""></span>
           <span class="lot__label"><b>California Burrito</b><span>MTM, Pune</span></span>
+        </button></li>
+        <li class="lot lot--3"><button type="button" data-pdetail-open="3" aria-label="Open 3 BHK Residence">
+          <span class="lot__img"><img src="assets/residence-cover.jpg" alt=""></span>
+          <span class="lot__label"><b>3 BHK Residence</b><span>Private client</span></span>
         </button></li>
         <li class="lot lot--1"><button type="button" data-pdetail-open="1" aria-label="Open Licious">
           <span class="lot__img"><img src="assets/licious-facade.jpg" alt=""></span>
@@ -202,11 +213,12 @@
           <span class="lot__img"><img src="assets/alienkind-facade.jpg" alt=""></span>
           <span class="lot__label"><b>Alienkind</b><span>Bengaluru</span></span>
         </button></li>
-        <li class="lot lot--3"><button type="button" data-pdetail-open="3" aria-label="Open 3 BHK Residence">
-          <span class="lot__img"><img src="assets/residence-cover.jpg" alt=""></span>
-          <span class="lot__label"><b>3 BHK Residence</b><span>Private client</span></span>
-        </button></li>
     </ul>
+  </section>
+
+  <section class="scope pad" id="services" aria-label="What I design">
+    <div><h2>Homes</h2><ul><li>Flats</li><li>Villas</li><li>Independent houses</li><li>Penthouses</li></ul></div>
+    <div><h2>Stores and restaurants</h2><ul><li>Retail stores</li><li>Quick-service restaurants</li><li>Mall outlets</li><li>Cloud kitchens</li></ul></div>
   </section>
 
   <section class="work pad" id="work">
@@ -217,6 +229,7 @@
           <h3>California Burrito</h3>
           <p class="project__body">A high-efficiency QSR layout inside a compact mall footprint. Bilingual, backlit fascia signage and custom joinery, documented to full mall fit-out and MEP compliance.</p>
           <dl class="facts">
+            <div><dt>Type</dt><dd>Quick-service restaurant</dd></div>
             <div><dt>Place</dt><dd>MTM, Pune</dd></div>
             <div><dt>Role</dt><dd>Technical Designer</dd></div>
             <div><dt>Year</dt><dd>2024–25</dd></div>
@@ -225,11 +238,26 @@
         </div>
       </article>
       <article class="project">
+        <button type="button" class="project__img" data-pdetail-open="3" aria-label="View 3 BHK Residence details"><img src="assets/residence-living-dining.jpg" alt="Render of the 3 BHK living and dining area with kitchen and pooja unit beyond" loading="lazy"></button>
+        <div class="project__text">
+          <h3>3 BHK Residence</h3>
+          <p class="project__body">Soft corners, warm oak and quiet whites. One arch motif links the foyer, pooja unit, dining wall and bedrooms, with joinery designed for every room.</p>
+          <dl class="facts">
+            <div><dt>Type</dt><dd>Flat, 3 BHK</dd></div>
+            <div><dt>Client</dt><dd>Private</dd></div>
+            <div><dt>Role</dt><dd>Interior design</dd></div>
+            <div><dt>Year</dt><dd>2026</dd></div>
+          </dl>
+          <button type="button" class="link" data-pdetail-open="3">View project</button>
+        </div>
+      </article>
+      <article class="project">
         <button type="button" class="project__img" data-pdetail-open="1" aria-label="View Licious details"><img src="assets/licious-facade.jpg" alt="Licious flagship storefront in HSR Layout, Bengaluru, with warm wood framing" loading="lazy"></button>
         <div class="project__text">
           <h3>Licious</h3>
           <p class="project__body">The first Licious flagship in Bengaluru. Warm wood framing and bold signage command street presence, while the plan streamlines customer flow toward specialized fresh-meat counters.</p>
           <dl class="facts">
+            <div><dt>Type</dt><dd>Retail flagship</dd></div>
             <div><dt>Place</dt><dd>HSR Layout, Bengaluru</dd></div>
             <div><dt>Role</dt><dd>Retail Architect</dd></div>
             <div><dt>Year</dt><dd>2025–26</dd></div>
@@ -243,6 +271,7 @@
           <h3>Alienkind</h3>
           <p class="project__body">A sci-fi-themed F&amp;B space built for maximum street-front impact. A seamless glass facade and dramatic red lighting pull guests into a geometric, high-density dining floor.</p>
           <dl class="facts">
+            <div><dt>Type</dt><dd>Restaurant</dd></div>
             <div><dt>Place</dt><dd>Bengaluru</dd></div>
             <div><dt>Role</dt><dd>Retail Architect</dd></div>
             <div><dt>Year</dt><dd>2026–present</dd></div>
@@ -250,26 +279,14 @@
           <button type="button" class="link" data-pdetail-open="2">View project</button>
         </div>
       </article>
-      <article class="project">
-        <button type="button" class="project__img" data-pdetail-open="3" aria-label="View 3 BHK Residence details"><img src="assets/residence-living-dining.jpg" alt="Render of the 3 BHK living and dining area with kitchen and pooja unit beyond" loading="lazy"></button>
-        <div class="project__text">
-          <h3>3 BHK Residence</h3>
-          <p class="project__body">Soft corners, warm oak and quiet whites. One arch motif links the foyer, pooja unit, dining wall and bedrooms, with joinery designed for every room.</p>
-          <dl class="facts">
-            <div><dt>Client</dt><dd>Private</dd></div>
-            <div><dt>Role</dt><dd>Interior design</dd></div>
-            <div><dt>Year</dt><dd>2026</dd></div>
-          </dl>
-          <button type="button" class="link" data-pdetail-open="3">View project</button>
-        </div>
-      </article>
   </section>
 
   <section class="about pad" id="about">
     <div class="about__grid">
-      <h2>Buildable, operationally seamless and memorable.</h2>
+      <h2>Buildable, easy to use and memorable.</h2>
       <div>
-        <p>For three years, I've translated commercial visions into immersive retail and F&amp;B environments, carrying each project from brand identity and technical detailing through to tactile material execution. I bring the same care to homes, from first sketch to final grout line.</p>
+        <p>For three years, I've designed retail and F&amp;B spaces across India, taking each one from brand identity and technical drawings to the final material.</p>
+        <p>I bring the same detail to homes. A flat, villa, house or penthouse starts with how the family lives, then becomes a plan, joinery and finishes made for them.</p>
         <dl class="facts">
           <div><dt>Experience</dt><dd>3+ years</dd></div>
           <div><dt>Store designs</dt><dd>40+ across India</dd></div>
@@ -282,10 +299,11 @@
 
   <section class="drawings pad">
     <h2>Drawn to be built.</h2>
-    <p>Technical documentation for Alienkind and California Burrito.</p>
+    <p>Plans and technical drawings for homes, stores and restaurants.</p>
     <div class="process__figure">
       <figure><img src="assets/alienkind-gfc-facade.jpg" alt="Alienkind AECS front facade elevation with signage and structural detailing" loading="lazy"><figcaption>Alienkind, front facade elevation</figcaption></figure>
       <figure><img src="assets/cb-facade-signage.jpg" alt="California Burrito facade and signage elevation with English and regional-script branding detailing" loading="lazy"><figcaption>California Burrito, facade and signage</figcaption></figure>
+      <figure><img src="assets/residence-floorplan.jpg" alt="Furnished floor plan of the 3 BHK residence" loading="lazy"><figcaption>3 BHK Residence, furnished plan</figcaption></figure>
     </div>
   </section>
 
@@ -297,7 +315,7 @@
       <div><img src="assets/logo-cb.png" alt="California Burrito"><b>Technical Designer, 2024–25</b><span>20 stores, 2 cloud kitchens, 2 warehouses</span></div>
     </div>
     <div class="lists">
-      <div><h3>Capabilities</h3><ul><li>Retail space planning</li><li>Technical documentation</li><li>Custom joinery detailing</li><li>Material selection</li><li>Facade &amp; signage design</li><li>3D visualization</li><li>Site recce &amp; surveys</li><li>On-site problem solving</li></ul></div>
+      <div><h3>Capabilities</h3><ul><li>Retail space planning</li><li>Home interior design</li><li>Kitchens, wardrobes &amp; storage</li><li>Technical documentation</li><li>Custom joinery detailing</li><li>Material selection</li><li>Facade &amp; signage design</li><li>3D visualization</li><li>Site recce &amp; surveys</li><li>On-site problem solving</li></ul></div>
       <div><h3>Tools</h3><ul><li>AutoCAD</li><li>SketchUp</li><li>D5 Render</li><li>CorelDRAW</li><li>Adobe Illustrator</li><li>Tripo AI</li></ul></div>
       <div><h3>Education</h3><ul><li>MBA, Project Management</li><li>Jain University, Bengaluru</li><li>2025–present</li><li class="gap">B.E. Civil Engineering</li><li>SGBIT, Belagavi</li><li>2019–2023</li></ul></div>
       <div><h3>Languages</h3><ul><li>English</li><li>Hindi</li><li>Kannada</li><li>Marathi</li></ul></div>
@@ -306,7 +324,7 @@
 
   <section class="contact pad" id="contact">
     <h2>Let's build something.</h2>
-    <p class="contact__lede">Open to retail, F&amp;B &amp; hospitality design roles in India, Singapore, Dubai and beyond. Always happy to talk about a new store, a home interior or a tricky floor plate.</p>
+    <p class="contact__lede">Planning a home? I'd be happy to talk about your flat, villa, house or penthouse. I'm also open to retail, F&amp;B &amp; hospitality design roles in India, Singapore, Dubai and beyond.</p>
     <div>
         <div class="contact__row"><span class="k">Email</span><a href="mailto:pagemufiz@gmail.com">pagemufiz@gmail.com</a><button class="copy-btn" data-copy="pagemufiz@gmail.com" type="button" aria-label="Copy email">Copy</button></div>
         <div class="contact__row"><span class="k">Phone</span><a href="tel:+916360006908">+91 63600 06908</a><button class="copy-btn" data-copy="+91 63600 06908" type="button" aria-label="Copy phone">Copy</button></div>
